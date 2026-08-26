@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>師友鼓勵卡 · 中六加油</title>
+<meta name="description" content="校友師友寫俾中六同學嘅鼓勵卡，附上溫書時聽嘅歌。">
+<meta property="og:title" content="你有一張師友鼓勵卡">
+<meta property="og:description" content="撳入去開卡，聽埋佢當年溫書時聽嘅歌。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+HK:wght@400;600;800&family=Noto+Sans+HK:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E1A2B; --paper:#F7F2E6; --mark:#FFD447; --graphite:#4A5468; --muted:#8B93A3;
+    --serif:"Noto Serif HK","Songti TC","Source Han Serif TC",serif;
+    --sans:"Noto Sans HK","PingFang HK","Microsoft JhengHei",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--ink);
+    background-image:
+      radial-gradient(1100px 600px at 80% -10%, rgba(255,212,71,.10), transparent 60%),
+      radial-gradient(800px 500px at 5% 110%, rgba(31,122,108,.16), transparent 60%);
+    background-attachment:fixed;
+    color:var(--paper); font-family:var(--sans); font-weight:300; line-height:1.75;
+    -webkit-font-smoothing:antialiased; padding:28px 18px 64px;
+  }
+  .wrap{max-width:760px;margin:0 auto}
+  h1{font-family:var(--serif);font-weight:800;font-size:clamp(30px,6.4vw,46px);line-height:1.28;margin:0 0 10px}
+  .mark{background:linear-gradient(180deg,transparent 52%, rgba(255,212,71,.85) 52% 92%, transparent 92%);padding:0 .12em}
+  .lede{color:#C9CFDA;font-size:16px;margin:0 0 28px;max-width:46em}
+  .eyebrow{font-size:11px;letter-spacing:.24em;color:var(--mark);font-weight:700;margin:0 0 6px}
+  .side{display:inline-block;font-size:12px;letter-spacing:.18em;font-weight:700;color:var(--ink);background:var(--mark);border-radius:2px;padding:2px 9px}
+  small,.small{font-size:13px;color:var(--muted);line-height:1.65}
+
+  .picks{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+  @media(max-width:620px){.picks{grid-template-columns:1fr}}
+  .pick{text-align:left;cursor:pointer;font:inherit;color:inherit;background:rgba(247,242,230,.05);
+    border:1px solid rgba(247,242,230,.16);border-radius:14px;padding:20px;transition:.18s;display:block;width:100%}
+  .pick:hover{background:rgba(247,242,230,.09);border-color:var(--mark);transform:translateY(-2px)}
+  .pick .t{font-family:var(--serif);font-weight:600;font-size:19px;display:block;margin-bottom:4px}
+  .pick .d{font-size:13.5px;color:#AEB6C4}
+
+  .steps{counter-reset:s;margin:26px 0 0;padding:0;list-style:none}
+  .steps li{counter-increment:s;position:relative;padding-left:38px;margin-bottom:12px;font-size:14.5px;color:#C9CFDA}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:24px;height:24px;border-radius:50%;
+    background:rgba(255,212,71,.16);color:var(--mark);font-size:12px;font-weight:700;display:grid;place-items:center}
+
+  .field{margin-bottom:20px}
+  label,.lbl{display:block;font-weight:500;font-size:14.5px;margin-bottom:6px;color:var(--paper)}
+  .hint{font-size:12.5px;color:var(--muted);margin:0 0 8px}
+  input[type=text],input[type=url],textarea{
+    width:100%;font:inherit;font-weight:400;font-size:15px;background:#F7F2E6;color:#152238;
+    border:1px solid rgba(14,26,43,.18);border-bottom:2px solid var(--graphite);border-radius:8px;padding:11px 13px}
+  textarea{min-height:170px;resize:vertical;font-family:var(--serif);line-height:1.85}
+  input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+  .count{font-size:12px;color:var(--muted);text-align:right;margin-top:4px}
+  .row{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+  @media(max-width:620px){.row{grid-template-columns:1fr}}
+  .shells{display:flex;gap:10px;flex-wrap:wrap}
+  .shell{width:44px;height:44px;border-radius:10px;border:2px solid transparent;cursor:pointer;padding:0}
+  .shell[aria-pressed=true]{border-color:var(--paper);box-shadow:0 0 0 3px rgba(255,212,71,.5)}
+
+  .btn{font:inherit;font-weight:700;font-size:15px;cursor:pointer;background:var(--mark);color:#151E2E;
+    border:none;border-radius:999px;padding:13px 26px;transition:.15s;text-decoration:none;display:inline-block}
+  .btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+  .btn.ghost{background:transparent;color:var(--paper);border:1px solid rgba(247,242,230,.3);font-weight:400}
+  .btn.ghost:hover{border-color:var(--mark)}
+  .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+  .btnrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:26px}
+  .err{background:rgba(255,122,138,.12);border:1px solid rgba(255,122,138,.5);color:#FFC9CF;
+    border-radius:10px;padding:11px 14px;font-size:14px;margin:16px 0}
+
+  .tape{position:relative;width:100%;aspect-ratio:8/5;max-width:440px;margin:0 auto;border-radius:12px;padding:11px;
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.3), inset 0 -3px 10px rgba(0,0,0,.35), 0 22px 40px -18px rgba(0,0,0,.75)}
+  .tape-label{background:var(--paper);color:#152238;border-radius:5px;height:52%;padding:9px 12px;
+    display:flex;flex-direction:column;justify-content:space-between;
+    background-image:repeating-linear-gradient(180deg,transparent 0 21px,rgba(14,26,43,.10) 21px 22px)}
+  .tape-label .ttl{font-family:var(--serif);font-weight:600;font-size:clamp(14px,3.4vw,18px);line-height:1.35;
+    overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .tape-label .by{font-size:11.5px;color:#5A6478}
+  .tape-window{margin-top:11px;height:calc(48% - 11px);background:#12161F;border-radius:6px;
+    display:flex;align-items:center;justify-content:space-around;padding:0 12%;box-shadow:inset 0 3px 8px rgba(0,0,0,.7)}
+  .reel{width:min(19%,58px);aspect-ratio:1;border-radius:50%;border:2px solid rgba(247,242,230,.25);
+    background:
+      radial-gradient(circle at 50% 50%, #E8E2D4 0 22%, transparent 22%),
+      repeating-conic-gradient(from 0deg,#3A2C1E 0 9deg,#6B563C 9deg 12deg, transparent 12deg 45deg),
+      radial-gradient(circle,#241B12 0 70%, #7C6242 70%)}
+  .spinning .reel{animation:spin 2.4s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .sealed{text-align:center;padding:8px 0 4px}
+  .card-body{background:var(--paper);color:#152238;border-radius:16px;padding:clamp(22px,5vw,34px);
+    margin-top:22px;box-shadow:0 26px 50px -22px rgba(0,0,0,.8)}
+  .card-body .to{font-family:var(--serif);font-size:20px;font-weight:600;margin:0 0 14px}
+  .msg{font-family:var(--serif);font-size:16.5px;line-height:2;white-space:pre-wrap;color:#1B2740;margin:0}
+  .sign{text-align:right;margin-top:22px;padding-top:14px;border-top:1px dashed rgba(14,26,43,.25);
+    font-family:var(--serif);font-size:15px;color:#3A4661}
+  .bside{margin-top:26px;padding-top:20px;border-top:2px solid rgba(14,26,43,.12)}
+  .bside h3{font-family:var(--serif);font-size:17px;margin:10px 0 4px;color:#152238}
+  .bside p{font-size:14.5px;color:#3A4661;margin:0 0 14px}
+  .player{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#0B0F17}
+  .player iframe{width:100%;height:100%;border:0;display:block}
+  .reveal{animation:rise .55s cubic-bezier(.2,.7,.3,1) both}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @media(prefers-reduced-motion:reduce){.spinning .reel{animation:none}.reveal{animation:none}}
+
+  .linkbox{width:100%;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;line-height:1.6;
+    background:#F7F2E6;color:#2A3550;border:1px solid rgba(14,26,43,.2);border-radius:10px;
+    padding:12px 14px;min-height:110px;resize:vertical;word-break:break-all}
+  .foot{margin-top:44px;padding-top:18px;border-top:1px solid rgba(247,242,230,.12)}
+  .linkbtn{background:none;border:none;color:var(--muted);font:inherit;font-size:13px;
+    text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0}
+  .linkbtn:hover{color:var(--mark)}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--mark);color:#151E2E;
+    font-weight:700;font-size:14px;padding:11px 22px;border-radius:999px;box-shadow:0 12px 30px -10px rgba(0,0,0,.7);z-index:9}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+/* ==========================================================
+   老師設定 — 改呢三行就得，其他唔使郁
+   ========================================================== */
+var SCHOOL_NAME      = "校友師友計劃";      // 顯示喺頁頂
+var TEACHER_FORM_URL = "";                  // 貼 Google Form 連結，師友出卡後可以順手交一份俾你；留空就唔會顯示呢個掣
+var TEACHER_EMAIL    = "";                  // 例如 "alumni@school.edu.hk"；留空就唔顯示
+/* ========================================================== */
+
+var SHELLS=[
+  {id:"navy",name:"深藍",css:"linear-gradient(160deg,#2B3A55,#1A2438)"},
+  {id:"moss",name:"墨綠",css:"linear-gradient(160deg,#2E5A4B,#1B3A30)"},
+  {id:"clay",name:"磚紅",css:"linear-gradient(160deg,#7A3F35,#4E2620)"},
+  {id:"cream",name:"米白",css:"linear-gradient(160deg,#E8DFC9,#C9BC9E)"},
+  {id:"plum",name:"紫檀",css:"linear-gradient(160deg,#4B3357,#2E1F38)"}
+];
+var app=document.getElementById("app");
+var state={view:"home",data:null,error:"",draft:{shell:"navy"}};
+
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});};
+var shellCss=function(id){var f=SHELLS.filter(function(s){return s.id===id;});return (f[0]||SHELLS[0]).css;};
+
+/* ---------- 卡片 <-> 網址 ---------- */
+function packCard(c){
+  return {m:c.mentorName,s:c.studentName,x:c.message,v:c.videoId||"",
+    t:c.start||0,g:c.songTitle||"",w:c.songWhy||"",c:c.shell||"navy"};
+}
+function unpackCard(o){
+  return {mentorName:o.m||"",studentName:o.s||"",message:o.x||"",videoId:o.v||"",
+    start:o.t||0,songTitle:o.g||"",songWhy:o.w||"",shell:o.c||"navy"};
+}
+function encodeCard(c){
+  var bytes=new TextEncoder().encode(JSON.stringify(packCard(c)));
+  var bin="",CH=0x8000;
+  for(var i=0;i<bytes.length;i+=CH){bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+CH));}
+  return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function decodeCard(str){
+  var s=str.replace(/-/g,"+").replace(/_/g,"/");
+  while(s.length%4){s+="=";}
+  var bin=atob(s),bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++){bytes[i]=bin.charCodeAt(i);}
+  return unpackCard(JSON.parse(new TextDecoder().decode(bytes)));
+}
+function baseUrl(){return location.origin+location.pathname;}
+function cardUrl(c){return baseUrl()+"#k="+encodeCard(c);}
+
+function parseYouTube(url){
+  if(!url)return null;
+  var u=url.trim();
+  var pats=[/youtube\.com\/watch\?(?:.*&)?v=([\w-]{11})/,/youtu\.be\/([\w-]{11})/,
+    /youtube\.com\/(?:embed|shorts|live|v)\/([\w-]{11})/,/^([\w-]{11})$/];
+  for(var i=0;i<pats.length;i++){var m=u.match(pats[i]);if(m)return{id:m[1],start:startSeconds(u)};}
+  return null;
+}
+function startSeconds(u){
+  var m=u.match(/[?&](?:t|start)=(?:(\d+)h)?(?:(\d+)m)?(\d+)s?/);
+  if(!m)return 0;
+  return parseInt(m[1]||0,10)*3600+parseInt(m[2]||0,10)*60+parseInt(m[3]||0,10);
+}
+function toast(msg){
+  var t=document.createElement("div");
+  t.className="toast";t.textContent=msg;t.setAttribute("role","status");
+  document.body.appendChild(t);setTimeout(function(){t.remove();},2400);
+}
+function copy(text,msg){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){toast(msg||"已複製");},
+      function(){toast("複製唔到，請手動選取");});
+  }else{toast("複製唔到，請手動選取");}
+}
+function go(view,extra){
+  state=Object.assign({},state,{view:view,error:""},extra||{});
+  if(view!=="card"&&location.hash){history.replaceState(null,"",baseUrl());}
+  render();
+}
+
+/* ---------- 畫面 ---------- */
+function tapeHTML(c,spinning){
+  return '<div class="tape '+(spinning?"spinning":"")+'" style="background:'+shellCss(c.shell)+'">'+
+    '<div class="tape-label"><div class="ttl">'+(c.songTitle?esc(c.songTitle):"冇附歌，淨係有說話")+'</div>'+
+    '<div class="by">'+esc(c.mentorName)+' ➜ '+esc(c.studentName)+'</div></div>'+
+    '<div class="tape-window"><div class="reel"></div><div class="reel"></div></div></div>';
+}
+
+function viewHome(){
+  return '<p class="eyebrow">'+esc(SCHOOL_NAME)+' · 中六打氣</p>'+
+  '<h1>一張卡，<span class="mark">加一首歌</span>。<br>由行過同一條路嘅人交俾你。</h1>'+
+  '<p class="lede">師友寫低想同中六同學講嘅說話，再附上自己當年溫書時聽嘅歌。出卡之後會得到一條專屬連結，直接傳俾同學，佢一撳開，首歌就會響起。</p>'+
+  '<button class="pick" onclick="go(\'write\')"><span class="t">我要寫一張卡</span>'+
+  '<span class="d">大約五分鐘。填完會即刻攞到一條連結，WhatsApp 傳俾你嘅師弟妹就得。</span></button>'+
+  '<ol class="steps">'+
+    '<li>寫低你想同佢講嘅說話，貼上一條 YouTube 連結。</li>'+
+    '<li>撳「出卡」，複製條專屬連結。</li>'+
+    '<li>傳俾同學。佢撳入去，卡帶會開始轉，歌自動播。</li>'+
+  '</ol>'+
+  '<div class="foot"><p class="small">整張卡嘅內容都收埋喺條連結入面，冇上載去任何伺服器。即係話 — 連結冇咗就搵唔返，記得自己都留一份底。</p>'+
+  (TEACHER_EMAIL?'<p class="small" style="margin-top:10px">有問題搵：'+esc(TEACHER_EMAIL)+'</p>':"")+'</div>';
+}
+
+function viewWrite(){
+  var d=state.draft;
+  return '<button class="linkbtn" onclick="go(\'home\')">← 返去</button>'+
+  '<p class="eyebrow" style="margin-top:20px">寫卡</p>'+
+  '<h1 style="font-size:clamp(26px,5.4vw,36px)">同佢講返啲<span class="mark">當年你想聽到</span>嘅說話</h1>'+
+  (state.error?'<div class="err">'+esc(state.error)+'</div>':"")+
+  '<p style="margin-bottom:14px"><span class="side">A 面 · 說話</span></p>'+
+  '<div class="row">'+
+    '<div class="field"><label for="mentorName">你嘅名（同學會見到）</label>'+
+    '<input id="mentorName" type="text" maxlength="20" placeholder="例：陳雅文（2015 屆）" value="'+esc(d.mentorName)+'"></div>'+
+    '<div class="field"><label for="studentName">收卡嘅中六同學</label>'+
+    '<input id="studentName" type="text" maxlength="20" placeholder="例：黃泳芝" value="'+esc(d.studentName)+'"></div>'+
+  '</div>'+
+  '<div class="field"><label for="message">你想同佢講嘅說話</label>'+
+  '<p class="hint">講一件當年考試時你真係經歷過嘅事，會比一句「加油」有用好多。</p>'+
+  '<textarea id="message" maxlength="500" placeholder="泳芝：&#10;&#10;我中六第一次考試，Econ 肥咗。嗰晚我以為玩完，但……">'+esc(d.message)+'</textarea>'+
+  '<div class="count"><span id="cnt">0</span> / 500</div></div>'+
+  '<p style="margin:34px 0 14px"><span class="side">B 面 · 溫書歌</span></p>'+
+  '<div class="field"><label for="link">你溫書時聽嘅歌（YouTube 連結）</label>'+
+  '<p class="hint">可以留空。貼上網址就得，youtu.be、watch?v=、Shorts 都認得。</p>'+
+  '<input id="link" type="url" placeholder="https://www.youtube.com/watch?v=..." value="'+esc(d.link)+'"></div>'+
+  '<div class="row">'+
+    '<div class="field"><label for="songTitle">歌名（會印喺卡帶標籤上）</label>'+
+    '<input id="songTitle" type="text" maxlength="40" placeholder="例：陳奕迅《陪你度過漫長歲月》" value="'+esc(d.songTitle)+'"></div>'+
+    '<div class="field"><span class="lbl">卡帶顏色</span><div class="shells">'+
+    SHELLS.map(function(s){return '<button type="button" class="shell" title="'+s.name+'" aria-label="'+s.name+
+      '" aria-pressed="'+(d.shell===s.id)+'" style="background:'+s.css+'" onclick="pickShell(\''+s.id+'\')"></button>';}).join("")+
+    '</div></div>'+
+  '</div>'+
+  '<div class="field"><label for="songWhy">點解係呢首歌？</label>'+
+  '<input id="songWhy" type="text" maxlength="80" placeholder="例：凌晨三點喺書枱前 loop 咗一百次" value="'+esc(d.songWhy)+'"></div>'+
+  '<div class="btnrow"><button class="btn" onclick="submitCard()">寫好，出卡</button>'+
+  '<button class="btn ghost" onclick="previewCard()">先睇下個樣</button></div>';
+}
+
+function collectDraft(){
+  var g=function(id){var el=document.getElementById(id);return el?el.value:"";};
+  return{mentorName:g("mentorName").trim(),studentName:g("studentName").trim(),message:g("message"),
+    link:g("link").trim(),songTitle:g("songTitle").trim(),songWhy:g("songWhy").trim(),shell:state.draft.shell||"navy"};
+}
+function pickShell(id){var d=collectDraft();d.shell=id;state.draft=d;render();}
+
+function validate(d){
+  if(!d.mentorName)return "填返你個名，同學要知道張卡邊個寫。";
+  if(!d.studentName)return "填返收卡同學嘅名。";
+  if(d.message.trim().length<10)return "說話短過 10 個字，再寫多少少啦。";
+  if(d.link&&!parseYouTube(d.link))return "呢條 YouTube 連結認唔到。試下用 youtu.be/… 或者 youtube.com/watch?v=… 嗰個網址。";
+  return "";
+}
+function buildCard(d){
+  var yt=parseYouTube(d.link);
+  return Object.assign({},d,{videoId:yt?yt.id:"",start:yt?yt.start:0});
+}
+
+function previewCard(){
+  var d=collectDraft(),err=validate(d);
+  state.draft=d;
+  if(err){state.error=err;render();return;}
+  go("card",{data:Object.assign(buildCard(d),{preview:true})});
+}
+function submitCard(){
+  var d=collectDraft(),err=validate(d);
+  state.draft=d;
+  if(err){state.error=err;render();return;}
+  go("done",{data:buildCard(d)});
+}
+
+function viewDone(){
+  var c=state.data;
+  var url=cardUrl(c);
+  window.__url=url;
+  window.__msg=c.studentName+"，我留咗張鼓勵卡俾你，入面仲有首我當年溫書時聽嘅歌。撳入去開卡：\n"+url;
+  var tooLong=url.length>7000;
+  return '<p class="eyebrow">出咗卡</p>'+
+  '<h1 style="font-size:clamp(26px,5.4vw,36px)">傳呢條連結俾 <span class="mark">'+esc(c.studentName)+'</span></h1>'+
+  '<p class="lede">佢一撳開就見到你張卡，首歌會即刻響。</p>'+
+  '<textarea class="linkbox" readonly onclick="this.select()">'+esc(url)+'</textarea>'+
+  '<p class="small" style="text-align:right;margin-top:4px">連結長度 '+url.length+' 字元'+
+  (tooLong?' — 有啲短訊 app 可能會截斷，建議用 WhatsApp 或者電郵傳。':'')+'</p>'+
+  '<div class="btnrow" style="margin-top:14px">'+
+    '<button class="btn" onclick="copy(window.__msg,\'已複製訊息\')">複製訊息（連結＋一句說話）</button>'+
+    '<button class="btn ghost" onclick="copy(window.__url,\'已複製連結\')">淨係複製連結</button>'+
+  '</div>'+
+  (TEACHER_FORM_URL?'<div class="btnrow" style="margin-top:10px">'+
+    '<a class="btn ghost" href="'+esc(TEACHER_FORM_URL)+'" target="_blank" rel="noopener">順手交一份俾老師</a></div>':"")+
+  '<div style="margin-top:36px">'+tapeHTML(c,false)+'</div>'+
+  '<div class="btnrow" style="justify-content:center">'+
+    '<a class="btn ghost" href="'+esc(url)+'" target="_blank" rel="noopener">睇下同學會見到咩</a>'+
+    '<button class="linkbtn" onclick="go(\'write\')">再寫多張</button></div>'+
+  '<div class="foot"><p class="small">呢張卡冇存喺任何地方，全部內容都喺條連結入面。關咗呢一頁就搵唔返，記得先複製。</p></div>';
+}
+
+function viewCard(){
+  var c=state.data;
+  return '<div class="sealed">'+
+    '<p class="eyebrow" id="sealLabel">'+(c.preview?"預覽":"你有一張卡")+'</p>'+
+    '<h1 style="font-size:clamp(24px,5.2vw,34px);margin-bottom:18px">'+
+      esc(c.mentorName)+' 留咗張卡俾 <span class="mark">'+esc(c.studentName)+'</span></h1>'+
+    '<div id="tapeSlot">'+tapeHTML(c,false)+'</div>'+
+    '<div class="btnrow" id="openRow" style="justify-content:center">'+
+      '<button class="btn" onclick="openCard()">'+(c.videoId?"撳一下，開卡兼播歌":"撳一下，開卡")+'</button>'+
+      (c.preview?'<button class="btn ghost" onclick="go(\'write\')">返去改</button>':"")+
+    '</div></div><div id="cardSlot"></div>';
+}
+
+function openCard(){
+  var c=state.data;
+  document.getElementById("openRow").remove();
+  document.getElementById("sealLabel").textContent=c.preview?"預覽 · 已開卡":"已開卡";
+  document.getElementById("tapeSlot").innerHTML=tapeHTML(c,!!c.videoId);
+  var yt=c.videoId
+    ? '<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/'+c.videoId+
+      '?autoplay=1&rel=0&playsinline=1'+(c.start?"&start="+c.start:"")+
+      '" title="師友分享嘅歌" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>'+
+      '<p class="small" style="margin-top:8px;color:#5A6478">如果冇聲，撳一下播放掣。學校 Wi-Fi 封咗 YouTube 嘅話，回家或者用手機數據再開。</p>'
+    : '<p class="small" style="color:#5A6478">今次冇附歌。</p>';
+  document.getElementById("cardSlot").innerHTML=
+    '<div class="card-body reveal">'+
+      '<p class="to">'+esc(c.studentName)+'：</p>'+
+      '<p class="msg">'+esc((c.message||"").trim())+'</p>'+
+      '<div class="sign">—— '+esc(c.mentorName)+'</div>'+
+      '<div class="bside"><span class="side">B 面 · 佢溫書時聽嘅歌</span>'+
+      (c.songTitle?'<h3>'+esc(c.songTitle)+'</h3>':"")+
+      (c.songWhy?'<p>'+esc(c.songWhy)+'</p>':"")+yt+'</div></div>'+
+    '<div class="btnrow" style="justify-content:center">'+
+      '<button class="btn ghost" onclick="go(\'write\')">我都想寫一張俾人</button></div>';
+}
+
+function viewBroken(){
+  return '<p class="eyebrow">開唔到</p>'+
+  '<h1 style="font-size:clamp(26px,5.4vw,36px)">呢條連結讀唔到</h1>'+
+  '<p class="lede">最常見嘅原因係複製嗰陣漏咗尾巴 — 連結好長，有啲 app 會截短。叫返傳俾你嗰位師友重新複製一次成條連結。</p>'+
+  '<div class="btnrow"><button class="btn ghost" onclick="go(\'home\')">返去首頁</button></div>'+
+  (TEACHER_EMAIL?'<p class="small" style="margin-top:20px">仲係唔得就搵：'+esc(TEACHER_EMAIL)+'</p>':"");
+}
+
+/* ---------- render ---------- */
+function render(){
+  var map={home:viewHome,write:viewWrite,done:viewDone,card:viewCard,broken:viewBroken};
+  app.innerHTML=(map[state.view]||viewHome)();
+  window.scrollTo(0,0);
+  if(state.view==="write"){
+    var ta=document.getElementById("message"),cnt=document.getElementById("cnt");
+    var upd=function(){cnt.textContent=ta.value.length;};
+    ta.addEventListener("input",upd);upd();
+  }
+}
+function boot(){
+  var h=location.hash||"";
+  var m=h.match(/[#&]k=([A-Za-z0-9\-_]+)/);
+  if(m){
+    try{state.data=decodeCard(m[1]);state.view="card";}
+    catch(e){state.view="broken";}
+  }
+  render();
+}
+boot();
+window.addEventListener("hashchange",boot);
+</script>
+</body>
+</html>
